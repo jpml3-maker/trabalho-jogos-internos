@@ -136,7 +136,7 @@
     </div>
 
     <div class="quick-users">
-      <strong>Acesso rápido para apresentação (clique para preencher):</strong>
+      <strong>Acesso rápido ou digite qualquer e-mail institucional:</strong>
       <button type="button" class="quick-btn" onclick="preencherLogin('joao.coordenador@ifal.edu.br','senha123')">Coordenador (João)</button>
       <button type="button" class="quick-btn" onclick="preencherLogin('maria.arbitro@ifal.edu.br','senha123')">Árbitro (Maria)</button>
     </div>
@@ -234,6 +234,233 @@
           <div>
             <label>Nome da Equipe</label>
             <input type="text" id="equipe-nome" required placeholder="Ex: Panteras">
+          </div>
+          <div>
+            <label>Cor do Uniforme</label>
+            <input type="text" id="equipe-cor" required placeholder="Ex: Preto e Dourado">
+          </div>
+          <div>
+            <label>Modalidade</label>
+            <select id="equipe-modalidade" required></select>
+          </div>
+          <div>
+            <label>Turma</label>
+            <select id="equipe-turma" required></select>
+          </div>
+          <div>
+            <label>Inscrição Confirmada?</label>
+            <select id="equipe-confirmada">
+              <option value="1">Sim</option>
+              <option value="0">Não</option>
+            </select>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-primary">Salvar Equipe</button>
+          </div>
+        </form>
+        <div class="msg" id="msg-equipe"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>📋 Equipes Cadastradas</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Equipe</th><th>Uniforme</th><th>Modalidade</th><th>Turma</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody id="tbody-equipes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA INSCRIÇÕES (N:N) -->
+    <section id="inscricao">
+      <div class="card">
+        <div class="card-header"><h2>🎽 Vincular Atleta à Equipe (Tabela Associativa N:N)</h2></div>
+        <form id="form-inscricao" class="form-grid">
+          <div>
+            <label>Atleta</label>
+            <select id="insc-atleta" required></select>
+          </div>
+          <div>
+            <label>Equipe</label>
+            <select id="insc-equipe" required></select>
+          </div>
+          <div>
+            <label>Número da Camisa</label>
+            <input type="number" id="insc-camisa" min="1" max="99" required placeholder="Ex: 10">
+          </div>
+          <div>
+            <label>Capitão da Equipe?</label>
+            <select id="insc-capitao">
+              <option value="0">Não</option>
+              <option value="1">Sim</option>
+            </select>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-primary">Inscrever Atleta na Equipe</button>
+          </div>
+        </form>
+        <div class="msg" id="msg-inscricao"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>📋 Inscrições Realizadas</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Atleta</th><th>Equipe</th><th>Modalidade</th><th>Camisa</th><th>Capitão</th><th>Data</th><th>Ação</th></tr></thead>
+            <tbody id="tbody-inscricoes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA PARTIDAS -->
+    <section id="partida">
+      <div class="card">
+        <div class="card-header"><h2>⚽ Agendar Partida</h2></div>
+        <form id="form-partida" class="form-grid">
+          <div>
+            <label>Fase</label>
+            <select id="partida-fase">
+              <option value="1ª Fase">1ª Fase</option>
+              <option value="Semifinal">Semifinal</option>
+              <option value="Final">Final</option>
+            </select>
+          </div>
+          <div>
+            <label>Data</label>
+            <input type="date" id="partida-data" required>
+          </div>
+          <div>
+            <label>Hora Início</label>
+            <input type="time" id="partida-inicio" required>
+          </div>
+          <div>
+            <label>Hora Fim</label>
+            <input type="time" id="partida-fim" required>
+          </div>
+          <div>
+            <label>Local / Quadra</label>
+            <input type="text" id="partida-local" required placeholder="Ex: Quadra A">
+          </div>
+          <div>
+            <label>Equipe Mandante</label>
+            <select id="partida-mandante" required></select>
+          </div>
+          <div>
+            <label>Equipe Visitante</label>
+            <select id="partida-visitante" required></select>
+          </div>
+          <div>
+            <label>Árbitro / Responsável</label>
+            <select id="partida-usuario" required></select>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn-primary">Agendar Partida</button>
+          </div>
+        </form>
+        <div class="msg" id="msg-partida"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>📋 Tabela de Jogos e Placares</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Fase</th><th>Data/Hora</th><th>Local</th><th>Mandante</th><th>Placar</th><th>Visitante</th><th>Status</th><th>Árbitro</th><th>Ações</th></tr></thead>
+            <tbody id="tbody-partidas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA CLASSIFICAÇÃO -->
+    <section id="classificacao">
+      <div class="card">
+        <div class="card-header">
+          <h2>📊 Classificação Geral (Cálculo Dinâmico)</h2>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">
+          Critérios: Vitória = 3 pts | Empate = 1 pt | Derrota = 0 pts. Desempate: Pontos → Vitórias → Saldo de Gols.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Pos</th><th>Equipe</th><th>Modalidade</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>PTS</th></tr>
+            </thead>
+            <tbody id="tbody-classificacao"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- MODAL PLACAR -->
+<div id="modal-placar" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Registrar Resultado</h3>
+    <p id="modal-times" style="font-weight: 700; margin-bottom: 1rem; text-align: center;"></p>
+    <form id="form-placar">
+      <div style="display: flex; gap: 0.75rem; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+        <input type="number" id="placar-m" min="0" required style="width: 80px; text-align: center; font-size: 1.2rem; font-weight: 700;">
+        <span style="font-weight: 700;">X</span>
+        <input type="number" id="placar-v" min="0" required style="width: 80px; text-align: center; font-size: 1.2rem; font-weight: 700;">
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" onclick="fecharPlacar()" style="flex:1; padding:0.6rem; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancelar</button>
+        <button type="submit" class="btn-primary" style="flex:1;">Finalizar Jogo</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// ==================== BANCO DE DADOS INICIAL (ESPELHO DO SQL) ====================
+const SEED_DB = {
+  usuarios: [
+    { id_usuario: 1, nome: 'João Coordenador', email: 'joao.coordenador@ifal.edu.br', senha: 'senha123', perfil: 'COORDENADOR' },
+    { id_usuario: 2, nome: 'Maria Arbitragem', email: 'maria.arbitro@ifal.edu.br', senha: 'senha123', perfil: 'ARBITRO' },
+    { id_usuario: 3, nome: 'Ana Paula Souza', email: 'ana.paula@ifal.edu.br', senha: 'senha123', perfil: 'COORDENADOR' },
+    { id_usuario: 4, nome: 'Carlos Pereira', email: 'carlos.pereira@ifal.edu.br', senha: 'senha123', perfil: 'ARBITRO' }
+  ],
+  turmas: [
+    { id_turma: 1, nome: '912A', serie: '9º Ano', turno: 'Manhã' },
+    { id_turma: 2, nome: '922A', serie: '9º Ano', turno: 'Tarde' },
+    { id_turma: 3, nome: '811B', serie: '8º Ano', turno: 'Manhã' },
+    { id_turma: 4, nome: '1EM-A', serie: '1ª Série EM', turno: 'Manhã' },
+    { id_turma: 5, nome: '2EM-A', serie: '2ª Série EM', turno: 'Manhã' }
+  ],
+  modalidades: [
+    { id_modalidade: 1, nome: 'Futsal', min_atletas: 5, max_atletas: 12 },
+    { id_modalidade: 2, nome: 'Basquete', min_atletas: 5, max_atletas: 10 },
+    { id_modalidade: 3, nome: 'Vôlei', min_atletas: 6, max_atletas: 12 },
+    { id_modalidade: 4, nome: 'Handebol', min_atletas: 7, max_atletas: 14 }
+  ],
+  atletas: [
+    { id_atleta: 1, nome: 'Lucas Almeida', matricula: '2026001', data_nascimento: '2008-03-15', ativo: 1, id_turma: 1 },
+    { id_atleta: 2, nome: 'Mariana Souza', matricula: '2026002', data_nascimento: '2008-07-22', ativo: 1, id_turma: 1 },
+    { id_atleta: 3, nome: 'Pedro Santos', matricula: '2026003', data_nascimento: '2007-11-05', ativo: 1, id_turma: 2 },
+    { id_atleta: 4, nome: 'Juliana Pereira', matricula: '2026004', data_nascimento: '2008-01-30', ativo: 1, id_turma: 2 },
+    { id_atleta: 5, nome: 'Gabriel Costa', matricula: '2026005', data_nascimento: '2007-05-18', ativo: 0, id_turma: 3 },
+    { id_atleta: 6, nome: 'Beatriz Lima', matricula: '2026006', data_nascimento: '2008-09-12', ativo: 1, id_turma: 4 }
+  ],
+  equipes: [
+    { id_equipe: 1, nome: 'Águias', cor_uniforme: 'Azul', confirmada: 1, id_modalidade: 1, id_turma: 1 },
+    { id_equipe: 2, nome: 'Tigres', cor_uniforme: 'Vermelho', confirmada: 1, id_modalidade: 1, id_turma: 2 },
+    { id_equipe: 3, nome: 'Falcons', cor_uniforme: 'Preto', confirmada: 1, id_modalidade: 2, id_turma: 3 },
+    { id_equipe: 4, nome: 'Raptors', cor_uniforme: 'Branco', confirmada: 1, id_modalidade: 2, id_turma: 4 }
+  ],
+  inscricoes: [
+    { id_atleta: 1, id_equipe: 1, data_inscricao: '2026-03-10', numero_camisa: 10, capitao: 1 },
+    { id_atleta: 2, id_equipe: 1, data_inscricao: '2026-03-10', numero_camisa: 11, capitao: 0 },
+    { id_atleta: 3, id_equipe: 2, data_inscricao: '2026-03-10', numero_camisa: 7, capitao: 1 }
+  ],
+  partidas: [
+    { id_partida: 1, fase: '1ª Fase', data_partida: '2026-04-01', hora_inicio: '08:00', hora_fim: '09:00', local_quadra: 'Quadra A', placar_mandante: 3, placar_visitante: 1, status_partida: 'FINALIZADA', id_equipe_mandante: 1, id_equipe_visitante: 2, id_usuario: 2 },
+    { id_partida: 2, fase: '1ª Fase', data_partida:
+
+placeholder="Ex: Panteras">
           </div>
           <div>
             <label>Cor do Uniforme</label>
