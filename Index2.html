@@ -19,21 +19,40 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
 
-  /* TELA DE LOGIN */
+  /* TELA DE LOGIN / REGISTRO */
   #login-screen {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
     background: linear-gradient(135deg, #16324f 0%, #24527a 100%); padding: 1rem;
   }
   .login-card {
-    background: #fff; width: 100%; max-width: 420px; border-radius: 12px;
-    padding: 2.2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    background: #fff; width: 100%; max-width: 430px; border-radius: 12px;
+    padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
   }
-  .login-header { text-align: center; margin-bottom: 1.5rem; }
+  .login-header { text-align: center; margin-bottom: 1.25rem; }
   .login-header h1 { color: var(--primary); font-size: 1.6rem; margin-bottom: 0.25rem; }
   .login-header p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ABAS DE LOGIN / REGISTRO SEM JAVASCRIPT (CSS PURO) */
+  .auth-tabs {
+    display: flex; border-bottom: 2px solid var(--border); margin-bottom: 1.25rem;
+  }
+  .auth-tabs label {
+    flex: 1; text-align: center; padding: 0.7rem; cursor: pointer;
+    font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: 0.2s; font-size: 0.95rem;
+  }
+  .auth-panel { display: none; }
+
+  #radio-login:checked ~ .auth-tabs label[for="radio-login"],
+  #radio-register:checked ~ .auth-tabs label[for="radio-register"] {
+    color: var(--primary); border-bottom-color: var(--primary);
+  }
+  #radio-login:checked ~ #panel-login { display: block; }
+  #radio-register:checked ~ #panel-register { display: block; }
+
   .quick-users {
     background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.75rem; margin-bottom: 1.25rem; font-size: 0.82rem;
+    padding: 0.75rem; margin-bottom: 1.1rem; font-size: 0.82rem;
   }
   .quick-users strong { display: block; margin-bottom: 0.4rem; color: var(--primary); }
   .quick-btn {
@@ -127,7 +146,7 @@
 </head>
 <body>
 
-<!-- ==================== TELA DE LOGIN ==================== -->
+<!-- ==================== TELA DE LOGIN / REGISTRO ==================== -->
 <div id="login-screen">
   <div class="login-card">
     <div class="login-header">
@@ -135,24 +154,63 @@
       <p>Sistema de Gestão dos Jogos Internos</p>
     </div>
 
-    <div class="quick-users">
-      <strong>Acesso rápido ou digite qualquer e-mail institucional:</strong>
-      <button type="button" class="quick-btn" onclick="preencherLogin('joao.coordenador@ifal.edu.br','senha123')">Coordenador (João)</button>
-      <button type="button" class="quick-btn" onclick="preencherLogin('maria.arbitro@ifal.edu.br','senha123')">Árbitro (Maria)</button>
+    <!-- CONTROLE DE ABAS 100% CSS (SEM JS) -->
+    <input type="radio" name="auth-tab" id="radio-login" checked hidden>
+    <input type="radio" name="auth-tab" id="radio-register" hidden>
+
+    <div class="auth-tabs">
+      <label for="radio-login">Entrar</label>
+      <label for="radio-register">Registrar-se</label>
     </div>
 
-    <form id="form-login">
-      <div style="margin-bottom: 1rem;">
-        <label>E-mail institucional</label>
-        <input type="email" id="login-email" required placeholder="seu.nome@ifal.edu.br">
+    <!-- ABA 1: ENTRAR -->
+    <div id="panel-login" class="auth-panel">
+      <div class="quick-users">
+        <strong>Acesso rápido para apresentação:</strong>
+        <button type="button" class="quick-btn" onclick="preencherLogin('joao.coordenador@ifal.edu.br','senha123')">Coordenador (João)</button>
+        <button type="button" class="quick-btn" onclick="preencherLogin('maria.arbitro@ifal.edu.br','senha123')">Árbitro (Maria)</button>
       </div>
-      <div style="margin-bottom: 1.25rem;">
-        <label>Senha</label>
-        <input type="password" id="login-senha" required placeholder="••••••">
-      </div>
-      <button type="submit" class="btn-primary">Entrar no Sistema</button>
-    </form>
-    <div class="msg" id="msg-login"></div>
+
+      <form id="form-login">
+        <div style="margin-bottom: 1rem;">
+          <label>E-mail institucional</label>
+          <input type="email" id="login-email" required placeholder="seu.nome@ifal.edu.br">
+        </div>
+        <div style="margin-bottom: 1.25rem;">
+          <label>Senha</label>
+          <input type="password" id="login-senha" required placeholder="••••••">
+        </div>
+        <button type="submit" class="btn-primary">Entrar no Sistema</button>
+      </form>
+      <div class="msg" id="msg-login"></div>
+    </div>
+
+    <!-- ABA 2: REGISTRAR -->
+    <div id="panel-register" class="auth-panel">
+      <form id="form-register">
+        <div style="margin-bottom: 0.85rem;">
+          <label>Nome completo</label>
+          <input type="text" id="reg-nome" required placeholder="Ex: Prof. Carlos Silva">
+        </div>
+        <div style="margin-bottom: 0.85rem;">
+          <label>E-mail institucional</label>
+          <input type="email" id="reg-email" required placeholder="professor@ifal.edu.br">
+        </div>
+        <div style="margin-bottom: 0.85rem;">
+          <label>Perfil de acesso</label>
+          <select id="reg-perfil" required>
+            <option value="COORDENADOR">Coordenador</option>
+            <option value="ARBITRO">Árbitro</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 1.15rem;">
+          <label>Senha</label>
+          <input type="password" id="reg-senha" required placeholder="Crie uma senha">
+        </div>
+        <button type="submit" class="btn-primary" style="background: var(--accent);">Criar Conta e Entrar</button>
+      </form>
+      <div class="msg" id="msg-register"></div>
+    </div>
   </div>
 </div>
 
@@ -427,35 +485,4 @@ const SEED_DB = {
   turmas: [
     { id_turma: 1, nome: '912A', serie: '9º Ano', turno: 'Manhã' },
     { id_turma: 2, nome: '922A', serie: '9º Ano', turno: 'Tarde' },
-    { id_turma: 3, nome: '811B', serie: '8º Ano', turno: 'Manhã' },
-    { id_turma: 4, nome: '1EM-A', serie: '1ª Série EM', turno: 'Manhã' },
-    { id_turma: 5, nome: '2EM-A', serie: '2ª Série EM', turno: 'Manhã' }
-  ],
-  modalidades: [
-    { id_modalidade: 1, nome: 'Futsal', min_atletas: 5, max_atletas: 12 },
-    { id_modalidade: 2, nome: 'Basquete', min_atletas: 5, max_atletas: 10 },
-    { id_modalidade: 3, nome: 'Vôlei', min_atletas: 6, max_atletas: 12 },
-    { id_modalidade: 4, nome: 'Handebol', min_atletas: 7, max_atletas: 14 }
-  ],
-  atletas: [
-    { id_atleta: 1, nome: 'Lucas Almeida', matricula: '2026001', data_nascimento: '2008-03-15', ativo: 1, id_turma: 1 },
-    { id_atleta: 2, nome: 'Mariana Souza', matricula: '2026002', data_nascimento: '2008-07-22', ativo: 1, id_turma: 1 },
-    { id_atleta: 3, nome: 'Pedro Santos', matricula: '2026003', data_nascimento: '2007-11-05', ativo: 1, id_turma: 2 },
-    { id_atleta: 4, nome: 'Juliana Pereira', matricula: '2026004', data_nascimento: '2008-01-30', ativo: 1, id_turma: 2 },
-    { id_atleta: 5, nome: 'Gabriel Costa', matricula: '2026005', data_nascimento: '2007-05-18', ativo: 0, id_turma: 3 },
-    { id_atleta: 6, nome: 'Beatriz Lima', matricula: '2026006', data_nascimento: '2008-09-12', ativo: 1, id_turma: 4 }
-  ],
-  equipes: [
-    { id_equipe: 1, nome: 'Águias', cor_uniforme: 'Azul', confirmada: 1, id_modalidade: 1, id_turma: 1 },
-    { id_equipe: 2, nome: 'Tigres', cor_uniforme: 'Vermelho', confirmada: 1, id_modalidade: 1, id_turma: 2 },
-    { id_equipe: 3, nome: 'Falcons', cor_uniforme: 'Preto', confirmada: 1, id_modalidade: 2, id_turma: 3 },
-    { id_equipe: 4, nome: 'Raptors', cor_uniforme: 'Branco', confirmada: 1, id_modalidade: 2, id_turma: 4 }
-  ],
-  inscricoes: [
-    { id_atleta: 1, id_equipe: 1, data_inscricao: '2026-03-10', numero_camisa: 10, capitao: 1 },
-    { id_atleta: 2, id_equipe: 1, data_inscricao: '2026-03-10', numero_camisa: 11, capitao: 0 },
-    { id_atleta: 3, id_equipe: 2, data_inscricao: '2026-03-10', numero_camisa: 7, capitao: 1 }
-  ],
-  partidas: [
-    { id_partida: 1, fase: '1ª Fase', data_partida: '2026-04-01', hora_inicio: '08:00', hora_fim: '09:00', local_quadra: 'Quadra A', placar_mandante: 3, placar_visitante: 1, status_partida: 'FINALIZADA', id_equipe_mandante: 1, id_equipe_visitante: 2, id_usuario: 2 },
-    { id_partida: 2, fase: '1ª Fase', data_partida:
+    { id_turma: 3, nome: '811B'
