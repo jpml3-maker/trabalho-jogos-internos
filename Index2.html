@@ -56,7 +56,7 @@
   }
   .quick-users strong { display: block; margin-bottom: 0.4rem; color: var(--primary); }
   .quick-btn {
-    background: #e2e8f0; border: none; padding: 0.3rem 0.6rem; border-radius: 4px;
+    background: #e2e8f0; border: none; padding: 0.35rem 0.65rem; border-radius: 4px;
     cursor: pointer; font-size: 0.78rem; margin-right: 0.4rem; margin-top: 0.2rem; font-weight: 600;
   }
   .quick-btn:hover { background: #cbd5e1; }
@@ -221,8 +221,8 @@
     <div class="user-bar">
       <span id="user-info"></span>
       <span class="badge-role" id="user-role"></span>
-      <button class="btn-reset-db" onclick="resetarDados()" title="Restaura os dados originais do banco">Resetar Dados</button>
-      <button class="btn-logout" onclick="logout()">Sair</button>
+      <button type="button" class="btn-reset-db" onclick="resetarDados()" title="Restaura os dados originais do banco">Resetar Dados</button>
+      <button type="button" class="btn-logout" onclick="sairSistema()">Sair</button>
     </div>
   </header>
 
@@ -484,5 +484,4 @@ const SEED_DB = {
   ],
   turmas: [
     { id_turma: 1, nome: '912A', serie: '9º Ano', turno: 'Manhã' },
-    { id_turma: 2, nome: '922A', serie: '9º Ano', turno: 'Tarde' },
-    { id_turma: 3, nome: '811B'
+    { id_turma: 2, nome: '922A', serie: '9º Ano', turno: 'Tarde'
