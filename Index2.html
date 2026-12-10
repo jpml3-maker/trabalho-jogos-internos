@@ -5,483 +5,469 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arena IFAL — Jogos Internos</title>
 <style>
-  :root {
-    --primary: #16324f;
-    --primary-hover: #0f243a;
-    --accent: #1e8449;
-    --bg: #f0f4f8;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --danger: #dc2626;
-  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; color: #1e293b; }
 
-  /* TELA DE LOGIN / REGISTRO */
-  #login-screen {
+  /* LOGIN */
+  #tela-login {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #16324f 0%, #24527a 100%); padding: 1rem;
+    background: linear-gradient(135deg, #16324f, #24527a); padding: 1rem;
   }
-  .login-card {
-    background: #fff; width: 100%; max-width: 430px; border-radius: 12px;
-    padding: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  .card-login {
+    background: #fff; width: 100%; max-width: 400px; border-radius: 12px;
+    padding: 2rem; box-shadow: 0 15px 35px rgba(0,0,0,0.25);
   }
-  .login-header { text-align: center; margin-bottom: 1.25rem; }
-  .login-header h1 { color: var(--primary); font-size: 1.6rem; margin-bottom: 0.25rem; }
-  .login-header p { color: var(--muted); font-size: 0.9rem; }
+  .card-login h1 { color: #16324f; text-align: center; margin-bottom: 0.3rem; }
+  .card-login p { color: #64748b; text-align: center; font-size: 0.9rem; margin-bottom: 1.5rem; }
 
-  /* ABAS DE LOGIN / REGISTRO SEM JAVASCRIPT (CSS PURO) */
-  .auth-tabs {
-    display: flex; border-bottom: 2px solid var(--border); margin-bottom: 1.25rem;
+  /* ABAS LOGIN / REGISTRO SÓ COM CSS */
+  .abas-auth { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 1.2rem; }
+  .abas-auth label {
+    flex: 1; text-align: center; padding: 0.65rem; cursor: pointer; font-weight: 700; color: #64748b;
   }
-  .auth-tabs label {
-    flex: 1; text-align: center; padding: 0.7rem; cursor: pointer;
-    font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent;
-    margin-bottom: -2px; transition: 0.2s; font-size: 0.95rem;
+  .painel-auth { display: none; }
+  #aba-entrar:checked ~ .abas-auth label[for="aba-entrar"],
+  #aba-registrar:checked ~ .abas-auth label[for="aba-registrar"] {
+    color: #16324f; border-bottom: 3px solid #16324f; margin-bottom: -2px;
   }
-  .auth-panel { display: none; }
+  #aba-entrar:checked ~ #painel-entrar { display: block; }
+  #aba-registrar:checked ~ #painel-registrar { display: block; }
 
-  #radio-login:checked ~ .auth-tabs label[for="radio-login"],
-  #radio-register:checked ~ .auth-tabs label[for="radio-register"] {
-    color: var(--primary); border-bottom-color: var(--primary);
-  }
-  #radio-login:checked ~ #panel-login { display: block; }
-  #radio-register:checked ~ #panel-register { display: block; }
-
-  .quick-users {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.75rem; margin-bottom: 1.1rem; font-size: 0.82rem;
-  }
-  .quick-users strong { display: block; margin-bottom: 0.4rem; color: var(--primary); }
-  .quick-btn {
-    background: #e2e8f0; border: none; padding: 0.35rem 0.65rem; border-radius: 4px;
-    cursor: pointer; font-size: 0.78rem; margin-right: 0.4rem; margin-top: 0.2rem; font-weight: 600;
-  }
-  .quick-btn:hover { background: #cbd5e1; }
-
-  /* SISTEMA PRINCIPAL */
-  #app-screen { display: none; }
+  /* SISTEMA */
+  #tela-sistema { display: none; }
   header {
-    background: var(--primary); color: #fff; padding: 1rem 2rem;
+    background: #16324f; color: #fff; padding: 1rem 2rem;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
   }
-  header h1 { font-size: 1.35rem; display: flex; align-items: center; gap: 0.5rem; }
-  .user-bar { display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; }
-  .badge-role {
-    background: rgba(255,255,255,0.18); padding: 0.2rem 0.6rem; border-radius: 99px;
-    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;
-  }
-  .btn-logout {
-    background: var(--danger); color: #fff; border: none; padding: 0.4rem 0.85rem;
-    border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-  }
-  .btn-reset-db {
-    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-    padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer; font-size: 0.78rem;
-  }
+  .topo-dir { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
+  .badge { background: rgba(255,255,255,0.2); padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+  .btn-sair { background: #dc2626; color: #fff; border: none; padding: 0.4rem 0.85rem; border-radius: 6px; cursor: pointer; font-weight: 600; }
 
-  nav { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
-  nav ul { display: flex; list-style: none; max-width: 1200px; margin: 0 auto; }
+  nav { background: #fff; border-bottom: 1px solid #e2e8f0; }
+  nav ul { display: flex; list-style: none; max-width: 1100px; margin: 0 auto; }
   nav li { flex: 1; }
   nav a {
-    display: block; padding: 0.95rem; text-align: center; font-weight: 600;
-    color: var(--muted); border-bottom: 3px solid transparent; text-decoration: none; transition: 0.2s;
+    display: block; padding: 0.9rem; text-align: center; font-weight: 600;
+    color: #64748b; text-decoration: none; border-bottom: 3px solid transparent;
   }
-  nav a:hover { background: #f8fafc; color: var(--primary); }
-  nav a.active { color: var(--primary); border-bottom-color: var(--primary); background: #f1f5f9; }
+  nav a.active { color: #16324f; border-bottom-color: #16324f; background: #f8fafc; }
 
-  .container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+  .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
   section { display: none; }
   section.active { display: block; }
 
-  .card {
-    background: var(--card); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid var(--border);
-  }
-  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
-  .card h2 { color: var(--primary); font-size: 1.2rem; }
+  .card { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card h2 { color: #16324f; margin-bottom: 1rem; font-size: 1.15rem; }
 
-  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
   .full { grid-column: 1 / -1; }
   label { display: block; font-size: 0.83rem; font-weight: 600; color: #475569; margin-bottom: 0.3rem; }
-  input, select {
-    width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1;
-    border-radius: 6px; font-size: 0.93rem; background: #fff;
+  input, select { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+
+  .btn {
+    background: #16324f; color: #fff; border: none; padding: 0.75rem; border-radius: 6px;
+    font-weight: 600; font-size: 0.95rem; cursor: pointer; width: 100%; margin-top: 0.5rem;
   }
-  input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22,50,79,0.1); }
+  .btn:hover { background: #0f243a; }
+  .btn-verde { background: #1e8449; }
+  .btn-del { background: #dc2626; color: #fff; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; }
+  .btn-placar { background: #16324f; color: #fff; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; margin-right: 4px; }
 
-  .btn-primary {
-    background: var(--primary); color: #fff; border: none; padding: 0.75rem 1.2rem;
-    border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; width: 100%;
-  }
-  .btn-primary:hover { background: var(--primary-hover); }
-
-  .msg { margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.9rem; display: none; font-weight: 500; }
-  .msg.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; display: block; }
-  .msg.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; display: block; }
-
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th, td { padding: 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
-  th { background: #f8fafc; font-weight: 700; color: var(--primary); }
-  tr:hover { background: #f8fafc; }
-
-  .tag { padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
-  .tag-ok { background: #dcfce7; color: #166534; }
-  .tag-no { background: #fee2e2; color: #991b1b; }
-  .tag-wait { background: #fef3c7; color: #92400e; }
-
-  .btn-sm { border: none; padding: 0.35rem 0.65rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: #fff; }
-  .btn-del { background: var(--danger); }
-  .btn-edit { background: var(--primary); margin-right: 4px; }
-
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-    justify-content: center; align-items: center; z-index: 200;
-  }
-  .modal-box { background: #fff; padding: 1.75rem; border-radius: 10px; width: 95%; max-width: 380px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.5rem; }
+  th, td { padding: 0.75rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: #16324f; }
 </style>
 </head>
 <body>
 
 <!-- ==================== TELA DE LOGIN / REGISTRO ==================== -->
-<div id="login-screen">
-  <div class="login-card">
-    <div class="login-header">
-      <h1>🏆 Arena IFAL</h1>
-      <p>Sistema de Gestão dos Jogos Internos</p>
+<div id="tela-login">
+  <div class="card-login">
+    <h1>🏆 Arena IFAL</h1>
+    <p>Jogos Internos — Acesso ao Sistema</p>
+
+    <!-- TROCA DE ABA SEM JAVASCRIPT (SÓ CSS) -->
+    <input type="radio" name="auth" id="aba-entrar" checked hidden>
+    <input type="radio" name="auth" id="aba-registrar" hidden>
+
+    <div class="abas-auth">
+      <label for="aba-entrar">Entrar</label>
+      <label for="aba-registrar">Registrar-se</label>
     </div>
 
-    <!-- CONTROLE DE ABAS 100% CSS (SEM JS) -->
-    <input type="radio" name="auth-tab" id="radio-login" checked hidden>
-    <input type="radio" name="auth-tab" id="radio-register" hidden>
-
-    <div class="auth-tabs">
-      <label for="radio-login">Entrar</label>
-      <label for="radio-register">Registrar-se</label>
-    </div>
-
-    <!-- ABA 1: ENTRAR -->
-    <div id="panel-login" class="auth-panel">
-      <div class="quick-users">
-        <strong>Acesso rápido para apresentação:</strong>
-        <button type="button" class="quick-btn" onclick="preencherLogin('joao.coordenador@ifal.edu.br','senha123')">Coordenador (João)</button>
-        <button type="button" class="quick-btn" onclick="preencherLogin('maria.arbitro@ifal.edu.br','senha123')">Árbitro (Maria)</button>
-      </div>
-
-      <form id="form-login">
+    <!-- FORMULÁRIO ENTRAR (QUALQUER LOGIN ENTRA) -->
+    <div id="painel-entrar" class="painel-auth">
+      <form onsubmit="fazerLogin(event)">
         <div style="margin-bottom: 1rem;">
-          <label>E-mail institucional</label>
-          <input type="email" id="login-email" required placeholder="seu.nome@ifal.edu.br">
+          <label>E-mail</label>
+          <input type="email" id="login-email" required placeholder="professor@ifal.edu.br">
         </div>
-        <div style="margin-bottom: 1.25rem;">
+        <div style="margin-bottom: 1rem;">
           <label>Senha</label>
           <input type="password" id="login-senha" required placeholder="••••••">
         </div>
-        <button type="submit" class="btn-primary">Entrar no Sistema</button>
+        <button type="submit" class="btn">Entrar</button>
       </form>
-      <div class="msg" id="msg-login"></div>
     </div>
 
-    <!-- ABA 2: REGISTRAR -->
-    <div id="panel-register" class="auth-panel">
-      <form id="form-register">
-        <div style="margin-bottom: 0.85rem;">
-          <label>Nome completo</label>
-          <input type="text" id="reg-nome" required placeholder="Ex: Prof. Carlos Silva">
+    <!-- FORMULÁRIO REGISTRAR -->
+    <div id="painel-registrar" class="painel-auth">
+      <form onsubmit="fazerRegistro(event)">
+        <div style="margin-bottom: 0.8rem;">
+          <label>Nome</label>
+          <input type="text" id="reg-nome" required placeholder="Seu nome">
         </div>
-        <div style="margin-bottom: 0.85rem;">
-          <label>E-mail institucional</label>
+        <div style="margin-bottom: 0.8rem;">
+          <label>E-mail</label>
           <input type="email" id="reg-email" required placeholder="professor@ifal.edu.br">
         </div>
-        <div style="margin-bottom: 0.85rem;">
-          <label>Perfil de acesso</label>
-          <select id="reg-perfil" required>
+        <div style="margin-bottom: 0.8rem;">
+          <label>Perfil</label>
+          <select id="reg-perfil">
             <option value="COORDENADOR">Coordenador</option>
             <option value="ARBITRO">Árbitro</option>
           </select>
         </div>
-        <div style="margin-bottom: 1.15rem;">
+        <div style="margin-bottom: 0.8rem;">
           <label>Senha</label>
           <input type="password" id="reg-senha" required placeholder="Crie uma senha">
         </div>
-        <button type="submit" class="btn-primary" style="background: var(--accent);">Criar Conta e Entrar</button>
+        <button type="submit" class="btn btn-verde">Cadastrar e Entrar</button>
       </form>
-      <div class="msg" id="msg-register"></div>
     </div>
   </div>
 </div>
 
 <!-- ==================== SISTEMA PRINCIPAL ==================== -->
-<div id="app-screen">
+<div id="tela-sistema">
   <header>
     <h1>🏆 Arena IFAL — Jogos Internos</h1>
-    <div class="user-bar">
-      <span id="user-info"></span>
-      <span class="badge-role" id="user-role"></span>
-      <button type="button" class="btn-reset-db" onclick="resetarDados()" title="Restaura os dados originais do banco">Resetar Dados</button>
-      <button type="button" class="btn-logout" onclick="sairSistema()">Sair</button>
+    <div class="topo-dir">
+      <span id="nome-logado"></span>
+      <span class="badge" id="perfil-logado"></span>
+      <button class="btn-sair" onclick="sair()">Sair</button>
     </div>
   </header>
 
   <nav>
     <ul>
-      <li><a href="#atleta" class="active" onclick="showTab('atleta', this)">Atletas</a></li>
-      <li><a href="#equipe" onclick="showTab('equipe', this)">Equipes</a></li>
-      <li><a href="#inscricao" onclick="showTab('inscricao', this)">Inscrições (N:N)</a></li>
-      <li><a href="#partida" onclick="showTab('partida', this)">Partidas & Placar</a></li>
-      <li><a href="#classificacao" onclick="showTab('classificacao', this)">Classificação</a></li>
+      <li><a href="#sec-atleta" class="active" onclick="mudarAba('sec-atleta', this)">Atletas</a></li>
+      <li><a href="#sec-equipe" onclick="mudarAba('sec-equipe', this)">Equipes</a></li>
+      <li><a href="#sec-inscricao" onclick="mudarAba('sec-inscricao', this)">Inscrições</a></li>
+      <li><a href="#sec-partida" onclick="mudarAba('sec-partida', this)">Partidas</a></li>
+      <li><a href="#sec-classificacao" onclick="mudarAba('sec-classificacao', this)">Classificação</a></li>
     </ul>
   </nav>
 
   <div class="container">
 
-    <!-- ABA ATLETAS -->
-    <section id="atleta" class="active">
+    <!-- ATLETAS -->
+    <section id="sec-atleta" class="active">
       <div class="card">
-        <div class="card-header"><h2>👤 Cadastrar Novo Atleta</h2></div>
-        <form id="form-atleta" class="form-grid">
-          <div>
-            <label>Nome Completo</label>
-            <input type="text" id="atleta-nome" required placeholder="Ex: Lucas Almeida">
-          </div>
-          <div>
-            <label>Matrícula (Única)</label>
-            <input type="text" id="atleta-matricula" required placeholder="Ex: 2026099">
-          </div>
-          <div>
-            <label>Data de Nascimento</label>
-            <input type="date" id="atleta-nascimento" required>
-          </div>
+        <h2>👤 Cadastrar Atleta</h2>
+        <form class="grid" onsubmit="addAtleta(event)">
+          <div><label>Nome</label><input type="text" id="at-nome" required placeholder="Ex: Lucas Almeida"></div>
+          <div><label>Matrícula</label><input type="text" id="at-mat" required placeholder="Ex: 2026015"></div>
+          <div><label>Nascimento</label><input type="date" id="at-nasc" required></div>
           <div>
             <label>Turma</label>
-            <select id="atleta-turma" required></select>
-          </div>
-          <div>
-            <label>Situação</label>
-            <select id="atleta-ativo">
-              <option value="1">Ativo</option>
-              <option value="0">Inativo</option>
+            <select id="at-turma">
+              <option value="912A">912A (9º Ano)</option>
+              <option value="922A">922A (9º Ano)</option>
+              <option value="1EM-A">1EM-A (1ª Série)</option>
+              <option value="2EM-A">2EM-A (2ª Série)</option>
             </select>
           </div>
-          <div class="full">
-            <button type="submit" class="btn-primary">Salvar Atleta</button>
-          </div>
+          <div class="full"><button type="submit" class="btn">Salvar Atleta</button></div>
         </form>
-        <div class="msg" id="msg-atleta"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><h2>📋 Atletas Cadastrados</h2></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Nome</th><th>Matrícula</th><th>Nascimento</th><th>Turma</th><th>Status</th><th>Ação</th></tr></thead>
-            <tbody id="tbody-atletas"></tbody>
-          </table>
-        </div>
+        <h2>📋 Atletas Cadastrados</h2>
+        <table>
+          <thead><tr><th>Nome</th><th>Matrícula</th><th>Nascimento</th><th>Turma</th><th>Ação</th></tr></thead>
+          <tbody id="tb-atletas"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ABA EQUIPES -->
-    <section id="equipe">
+    <!-- EQUIPES -->
+    <section id="sec-equipe">
       <div class="card">
-        <div class="card-header"><h2>🏀 Cadastrar Nova Equipe</h2></div>
-        <form id="form-equipe" class="form-grid">
-          <div>
-            <label>Nome da Equipe</label>
-            <input type="text" id="equipe-nome" required placeholder="Ex: Panteras">
-          </div>
-          <div>
-            <label>Cor do Uniforme</label>
-            <input type="text" id="equipe-cor" required placeholder="Ex: Preto e Dourado">
-          </div>
+        <h2>🏀 Cadastrar Equipe</h2>
+        <form class="grid" onsubmit="addEquipe(event)">
+          <div><label>Nome da Equipe</label><input type="text" id="eq-nome" required placeholder="Ex: Panteras"></div>
+          <div><label>Cor do Uniforme</label><input type="text" id="eq-cor" required placeholder="Ex: Azul"></div>
           <div>
             <label>Modalidade</label>
-            <select id="equipe-modalidade" required></select>
+            <select id="eq-mod">
+              <option value="Futsal">Futsal</option>
+              <option value="Basquete">Basquete</option>
+              <option value="Vôlei">Vôlei</option>
+              <option value="Handebol">Handebol</option>
+            </select>
           </div>
           <div>
             <label>Turma</label>
-            <select id="equipe-turma" required></select>
-          </div>
-          <div>
-            <label>Inscrição Confirmada?</label>
-            <select id="equipe-confirmada">
-              <option value="1">Sim</option>
-              <option value="0">Não</option>
+            <select id="eq-turma">
+              <option value="912A">912A</option>
+              <option value="922A">922A</option>
+              <option value="1EM-A">1EM-A</option>
+              <option value="2EM-A">2EM-A</option>
             </select>
           </div>
-          <div class="full">
-            <button type="submit" class="btn-primary">Salvar Equipe</button>
-          </div>
+          <div class="full"><button type="submit" class="btn">Salvar Equipe</button></div>
         </form>
-        <div class="msg" id="msg-equipe"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><h2>📋 Equipes Cadastradas</h2></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Equipe</th><th>Uniforme</th><th>Modalidade</th><th>Turma</th><th>Status</th><th>Ação</th></tr></thead>
-            <tbody id="tbody-equipes"></tbody>
-          </table>
-        </div>
+        <h2>📋 Equipes Cadastradas</h2>
+        <table>
+          <thead><tr><th>Equipe</th><th>Uniforme</th><th>Modalidade</th><th>Turma</th><th>Ação</th></tr></thead>
+          <tbody id="tb-equipes"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ABA INSCRIÇÕES (N:N) -->
-    <section id="inscricao">
+    <!-- INSCRIÇÕES -->
+    <section id="sec-inscricao">
       <div class="card">
-        <div class="card-header"><h2>🎽 Vincular Atleta à Equipe (Tabela Associativa N:N)</h2></div>
-        <form id="form-inscricao" class="form-grid">
-          <div>
-            <label>Atleta</label>
-            <select id="insc-atleta" required></select>
-          </div>
-          <div>
-            <label>Equipe</label>
-            <select id="insc-equipe" required></select>
-          </div>
-          <div>
-            <label>Número da Camisa</label>
-            <input type="number" id="insc-camisa" min="1" max="99" required placeholder="Ex: 10">
-          </div>
-          <div>
-            <label>Capitão da Equipe?</label>
-            <select id="insc-capitao">
-              <option value="0">Não</option>
-              <option value="1">Sim</option>
-            </select>
-          </div>
-          <div class="full">
-            <button type="submit" class="btn-primary">Inscrever Atleta na Equipe</button>
-          </div>
+        <h2>🎽 Inscrever Atleta na Equipe</h2>
+        <form class="grid" onsubmit="addInscricao(event)">
+          <div><label>Atleta</label><select id="in-atleta" required></select></div>
+          <div><label>Equipe</label><select id="in-equipe" required></select></div>
+          <div><label>Nº Camisa</label><input type="number" id="in-camisa" required placeholder="10"></div>
+          <div class="full"><button type="submit" class="btn">Inscrever</button></div>
         </form>
-        <div class="msg" id="msg-inscricao"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><h2>📋 Inscrições Realizadas</h2></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Atleta</th><th>Equipe</th><th>Modalidade</th><th>Camisa</th><th>Capitão</th><th>Data</th><th>Ação</th></tr></thead>
-            <tbody id="tbody-inscricoes"></tbody>
-          </table>
-        </div>
+        <h2>📋 Inscrições</h2>
+        <table>
+          <thead><tr><th>Atleta</th><th>Equipe</th><th>Camisa</th><th>Ação</th></tr></thead>
+          <tbody id="tb-inscricoes"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ABA PARTIDAS -->
-    <section id="partida">
+    <!-- PARTIDAS -->
+    <section id="sec-partida">
       <div class="card">
-        <div class="card-header"><h2>⚽ Agendar Partida</h2></div>
-        <form id="form-partida" class="form-grid">
-          <div>
-            <label>Fase</label>
-            <select id="partida-fase">
-              <option value="1ª Fase">1ª Fase</option>
-              <option value="Semifinal">Semifinal</option>
-              <option value="Final">Final</option>
-            </select>
-          </div>
-          <div>
-            <label>Data</label>
-            <input type="date" id="partida-data" required>
-          </div>
-          <div>
-            <label>Hora Início</label>
-            <input type="time" id="partida-inicio" required>
-          </div>
-          <div>
-            <label>Hora Fim</label>
-            <input type="time" id="partida-fim" required>
-          </div>
-          <div>
-            <label>Local / Quadra</label>
-            <input type="text" id="partida-local" required placeholder="Ex: Quadra A">
-          </div>
-          <div>
-            <label>Equipe Mandante</label>
-            <select id="partida-mandante" required></select>
-          </div>
-          <div>
-            <label>Equipe Visitante</label>
-            <select id="partida-visitante" required></select>
-          </div>
-          <div>
-            <label>Árbitro / Responsável</label>
-            <select id="partida-usuario" required></select>
-          </div>
-          <div class="full">
-            <button type="submit" class="btn-primary">Agendar Partida</button>
-          </div>
+        <h2>⚽ Agendar Partida</h2>
+        <form class="grid" onsubmit="addPartida(event)">
+          <div><label>Fase</label><input type="text" id="pa-fase" value="1ª Fase" required></div>
+          <div><label>Data</label><input type="date" id="pa-data" required></div>
+          <div><label>Local</label><input type="text" id="pa-local" value="Quadra A" required></div>
+          <div><label>Mandante</label><select id="pa-mand" required></select></div>
+          <div><label>Visitante</label><select id="pa-vis" required></select></div>
+          <div class="full"><button type="submit" class="btn">Agendar</button></div>
         </form>
-        <div class="msg" id="msg-partida"></div>
       </div>
-
       <div class="card">
-        <div class="card-header"><h2>📋 Tabela de Jogos e Placares</h2></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ID</th><th>Fase</th><th>Data/Hora</th><th>Local</th><th>Mandante</th><th>Placar</th><th>Visitante</th><th>Status</th><th>Árbitro</th><th>Ações</th></tr></thead>
-            <tbody id="tbody-partidas"></tbody>
-          </table>
-        </div>
+        <h2>📋 Partidas e Placares</h2>
+        <table>
+          <thead><tr><th>Fase</th><th>Data</th><th>Local</th><th>Mandante</th><th>Placar</th><th>Visitante</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tb-partidas"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ABA CLASSIFICAÇÃO -->
-    <section id="classificacao">
+    <!-- CLASSIFICAÇÃO -->
+    <section id="sec-classificacao">
       <div class="card">
-        <div class="card-header">
-          <h2>📊 Classificação Geral (Cálculo Dinâmico)</h2>
-        </div>
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">
-          Critérios: Vitória = 3 pts | Empate = 1 pt | Derrota = 0 pts. Desempate: Pontos → Vitórias → Saldo de Gols.
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Pos</th><th>Equipe</th><th>Modalidade</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>PTS</th></tr>
-            </thead>
-            <tbody id="tbody-classificacao"></tbody>
-          </table>
-        </div>
+        <h2>📊 Tabela de Classificação</h2>
+        <table>
+          <thead><tr><th>Pos</th><th>Equipe</th><th>Modalidade</th><th>Jogos</th><th>Vitórias</th><th>Empates</th><th>Derrotas</th><th>Pontos</th></tr></thead>
+          <tbody id="tb-classificacao"></tbody>
+        </table>
       </div>
     </section>
 
-  </div>
-</div>
-
-<!-- MODAL PLACAR -->
-<div id="modal-placar" class="modal-backdrop">
-  <div class="modal-box">
-    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Registrar Resultado</h3>
-    <p id="modal-times" style="font-weight: 700; margin-bottom: 1rem; text-align: center;"></p>
-    <form id="form-placar">
-      <div style="display: flex; gap: 0.75rem; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
-        <input type="number" id="placar-m" min="0" required style="width: 80px; text-align: center; font-size: 1.2rem; font-weight: 700;">
-        <span style="font-weight: 700;">X</span>
-        <input type="number" id="placar-v" min="0" required style="width: 80px; text-align: center; font-size: 1.2rem; font-weight: 700;">
-      </div>
-      <div style="display: flex; gap: 0.5rem;">
-        <button type="button" onclick="fecharPlacar()" style="flex:1; padding:0.6rem; border:1px solid #cbd5e1; background:#fff; border-radius:6px; cursor:pointer;">Cancelar</button>
-        <button type="submit" class="btn-primary" style="flex:1;">Finalizar Jogo</button>
-      </div>
-    </form>
   </div>
 </div>
 
 <script>
-// ==================== BANCO DE DADOS INICIAL (ESPELHO DO SQL) ====================
-const SEED_DB = {
-  usuarios: [
-    { id_usuario: 1, nome: 'João Coordenador', email: 'joao.coordenador@ifal.edu.br', senha: 'senha123', perfil: 'COORDENADOR' },
-    { id_usuario: 2, nome: 'Maria Arbitragem', email: 'maria.arbitro@ifal.edu.br', senha: 'senha123', perfil: 'ARBITRO' },
-    { id_usuario: 3, nome: 'Ana Paula Souza', email: 'ana.paula@ifal.edu.br', senha: 'senha123', perfil: 'COORDENADOR' },
-    { id_usuario: 4, nome: 'Carlos Pereira', email: 'carlos.pereira@ifal.edu.br', senha: 'senha123', perfil: 'ARBITRO' }
+// DADOS INICIAIS SALVOS NO NAVEGADOR
+const DADOS_PADRAO = {
+  atletas: [
+    { nome: 'Lucas Almeida', matricula: '2026001', nascimento: '2008-03-15', turma: '912A' },
+    { nome: 'Mariana Souza', matricula: '2026002', nascimento: '2008-07-22', turma: '912A' },
+    { nome: 'Pedro Santos', matricula: '2026003', nascimento: '2007-11-05', turma: '922A' }
   ],
-  turmas: [
-    { id_turma: 1, nome: '912A', serie: '9º Ano', turno: 'Manhã' },
-    { id_turma: 2, nome: '922A', serie: '9º Ano', turno: 'Tarde'
+  equipes: [
+    { nome: 'Águias', cor: 'Azul', modalidade: 'Futsal', turma: '912A' },
+    { nome: 'Tigres', cor: 'Vermelho', modalidade: 'Futsal', turma: '922A' },
+    { nome: 'Falcons', cor: 'Preto', modalidade: 'Basquete', turma: '1EM-A' }
+  ],
+  inscricoes: [
+    { atleta: 'Lucas Almeida', equipe: 'Águias', camisa: 10 },
+    { atleta: 'Pedro Santos', equipe: 'Tigres', camisa: 7 }
+  ],
+  partidas: [
+    { fase: '1ª Fase', data: '2026-04-01', local: 'Quadra A', mandante: 'Águias', visitante: 'Tigres', pm: 3, pv: 1, status: 'FINALIZADA' },
+    { fase: 'Semifinal', data: '2026-04-05', local: 'Quadra A', mandante: 'Tigres', visitante: 'Águias', pm: null, pv: null, status: 'AGENDADA' }
+  ]
+};
+
+let db = JSON.parse(localStorage.getItem('ifal_dados')) || DADOS_PADRAO;
+function salvar() { localStorage.setItem('ifal_dados', JSON.stringify(db)); }
+
+// LOGIN SIMPLES (ENTRA COM QUALQUER E-MAIL/SENHA E SALVA)
+function fazerLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const nome = email.split('@')[0];
+  const usuario = { nome: nome.charAt(0).toUpperCase() + nome.slice(1), email, perfil: 'COORDENADOR' };
+  localStorage.setItem('ifal_usuario', JSON.stringify(usuario));
+  abrirSistema(usuario);
+}
+
+function fazerRegistro(e) {
+  e.preventDefault();
+  const usuario = {
+    nome: document.getElementById('reg-nome').value,
+    email: document.getElementById('reg-email').value,
+    perfil: document.getElementById('reg-perfil').value
+  };
+  localStorage.setItem('ifal_usuario', JSON.stringify(usuario));
+  abrirSistema(usuario);
+}
+
+function abrirSistema(usuario) {
+  document.getElementById('tela-login').style.display = 'none';
+  document.getElementById('tela-sistema').style.display = 'block';
+  document.getElementById('nome-logado').textContent = 'Olá, ' + usuario.nome;
+  document.getElementById('perfil-logado').textContent = usuario.perfil;
+  atualizarTudo();
+}
+
+function sair() {
+  localStorage.removeItem('ifal_usuario');
+  document.getElementById('tela-sistema').style.display = 'none';
+  document.getElementById('tela-login').style.display = 'flex';
+}
+
+function mudarAba(id, link) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  link.classList.add('active');
+}
+
+// ATUALIZA TABELAS E SELECTS
+function atualizarTudo() {
+  // Selects
+  document.getElementById('in-atleta').innerHTML = db.atletas.map(a => `<option value="${a.nome}">${a.nome}</option>`).join('');
+  const optEq = db.equipes.map(e => `<option value="${e.nome}">${e.nome}</option>`).join('');
+  document.getElementById('in-equipe').innerHTML = optEq;
+  document.getElementById('pa-mand').innerHTML = optEq;
+  document.getElementById('pa-vis').innerHTML = optEq;
+
+  // Atletas
+  document.getElementById('tb-atletas').innerHTML = db.atletas.map((a, i) => `
+    <tr><td>${a.nome}</td><td>${a.matricula}</td><td>${a.nascimento}</td><td>${a.turma}</td>
+    <td><button class="btn-del" onclick="delAtleta(${i})">Excluir</button></td></tr>`).join('');
+
+  // Equipes
+  document.getElementById('tb-equipes').innerHTML = db.equipes.map((e, i) => `
+    <tr><td>${e.nome}</td><td>${e.cor}</td><td>${e.modalidade}</td><td>${e.turma}</td>
+    <td><button class="btn-del" onclick="delEquipe(${i})">Excluir</button></td></tr>`).join('');
+
+  // Inscrições
+  document.getElementById('tb-inscricoes').innerHTML = db.inscricoes.map((ins, i) => `
+    <tr><td>${ins.atleta}</td><td>${ins.equipe}</td><td>#${ins.camisa}</td>
+    <td><button class="btn-del" onclick="delInsc(${i})">Remover</button></td></tr>`).join('');
+
+  // Partidas
+  document.getElementById('tb-partidas').innerHTML = db.partidas.map((p, i) => `
+    <tr><td>${p.fase}</td><td>${p.data}</td><td>${p.local}</td><td>${p.mandante}</td>
+    <td><strong>${p.pm !== null ? p.pm + ' x ' + p.pv : '—'}</strong></td><td>${p.visitante}</td><td>${p.status}</td>
+    <td><button class="btn-placar" onclick="editarPlacar(${i})">Placar</button>
+    <button class="btn-del" onclick="delPartida(${i})">X</button></td></tr>`).join('');
+
+  // Classificação
+  const tabela = db.equipes.map(eq => {
+    let j = 0, v = 0, e = 0, d = 0, pts = 0;
+    db.partidas.forEach(p => {
+      if (p.status !== 'FINALIZADA') return;
+      if (p.mandante !== eq.nome && p.visitante !== eq.nome) return;
+      j++;
+      const pro = p.mandante === eq.nome ? p.pm : p.pv;
+      const contra = p.mandante === eq.nome ? p.pv : p.pm;
+      if (pro > contra) { v++; pts += 3; }
+      else if (pro === contra) { e++; pts += 1; }
+      else { d++; }
+    });
+    return { nome: eq.nome, modalidade: eq.modalidade, j, v, e, d, pts };
+  }).sort((a, b) => b.pts - a.pts || b.v - a.v);
+
+  document.getElementById('tb-classificacao').innerHTML = tabela.map((t, i) => `
+    <tr><td><strong>${i+1}º</strong></td><td>${t.nome}</td><td>${t.modalidade}</td>
+    <td>${t.j}</td><td>${t.v}</td><td>${t.e}</td><td>${t.d}</td><td><strong>${t.pts}</strong></td></tr>`).join('');
+}
+
+// CADASTROS E EXCLUSÕES
+function addAtleta(e) {
+  e.preventDefault();
+  db.atletas.push({
+    nome: document.getElementById('at-nome').value,
+    matricula: document.getElementById('at-mat').value,
+    nascimento: document.getElementById('at-nasc').value,
+    turma: document.getElementById('at-turma').value
+  });
+  salvar(); e.target.reset(); atualizarTudo();
+}
+function delAtleta(i) { db.atletas.splice(i, 1); salvar(); atualizarTudo(); }
+
+function addEquipe(e) {
+  e.preventDefault();
+  db.equipes.push({
+    nome: document.getElementById('eq-nome').value,
+    cor: document.getElementById('eq-cor').value,
+    modalidade: document.getElementById('eq-mod').value,
+    turma: document.getElementById('eq-turma').value
+  });
+  salvar(); e.target.reset(); atualizarTudo();
+}
+function delEquipe(i) { db.equipes.splice(i, 1); salvar(); atualizarTudo(); }
+
+function addInscricao(e) {
+  e.preventDefault();
+  db.inscricoes.push({
+    atleta: document.getElementById('in-atleta').value,
+    equipe: document.getElementById('in-equipe').value,
+    camisa: document.getElementById('in-camisa').value
+  });
+  salvar(); e.target.reset(); atualizarTudo();
+}
+function delInsc(i) { db.inscricoes.splice(i, 1); salvar(); atualizarTudo(); }
+
+function addPartida(e) {
+  e.preventDefault();
+  db.partidas.push({
+    fase: document.getElementById('pa-fase').value,
+    data: document.getElementById('pa-data').value,
+    local: document.getElementById('pa-local').value,
+    mandante: document.getElementById('pa-mand').value,
+    visitante: document.getElementById('pa-vis').value,
+    pm: null, pv: null, status: 'AGENDADA'
+  });
+  salvar(); e.target.reset(); atualizarTudo();
+}
+function delPartida(i) { db.partidas.splice(i, 1); salvar(); atualizarTudo(); }
+
+function editarPlacar(i) {
+  const p = db.partidas[i];
+  const pm = prompt(`Gols/Pontos de ${p.mandante}:`, p.pm ?? 0);
+  if (pm === null) return;
+  const pv = prompt(`Gols/Pontos de ${p.visitante}:`, p.pv ?? 0);
+  if (pv === null) return;
+  p.pm = Number(pm);
+  p.pv = Number(pv);
+  p.status = 'FINALIZADA';
+  salvar(); atualizarTudo();
+}
+
+// MANTÉM LOGADO SE DER F5
+const logado = localStorage.getItem('ifal_usuario');
+if (logado) abrirSistema(JSON.parse(logado));
+</script>
+</body>
+                 </html>
